@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LookDrop – New AI photo looks every day</title>
+<meta name="description" content="Slide to compare before and after, then get the complete prompt for the look you love.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090d;--s:#12121a;--tx:#f4f1ea;--mu:#9c99ad;--ln:rgba(255,255,255,.1);--r:18px;color-scheme:dark;box-sizing:border-box;background:var(--bg);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.55 Figtree,'Noto Sans Devanagari','Noto Sans Gujarati',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,h4,.wm{font-family:'Bricolage Grotesque','Noto Sans Devanagari','Noto Sans Gujarati',sans-serif;font-weight:800}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+.wrap{width:min(1160px,100%);margin:auto;padding-inline:16px}
+.nar{max-width:760px}
+section{padding:40px 0}section[hidden]{display:none}
+h2{font-size:clamp(26px,5vw,38px);letter-spacing:-.02em;line-height:1.1;margin-bottom:20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--ln)}
+.hb{display:flex;align-items:center;gap:16px;height:64px}
+.lg{display:flex;align-items:center;gap:9px;background:none;border:0;cursor:pointer;padding:6px 0;-webkit-touch-callout:none;user-select:none}
+.wm{font-size:21px;letter-spacing:-.01em}.mk{width:28px;height:28px}
+nav{margin-left:auto;display:none;gap:24px}nav a{color:var(--mu);text-decoration:none;font-weight:500;font-size:15px}nav a:hover{color:var(--tx)}
+select{margin-left:auto;background:var(--s);border:1px solid var(--ln);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+@media(min-width:768px){nav{display:flex}select{margin-left:0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;border:1px solid transparent;text-decoration:none}
+.pri{background:var(--tx);color:var(--bg)}.sec{background:transparent;color:var(--tx);border-color:rgba(255,255,255,.22)}.sec:hover{border-color:var(--tx)}
+.hero{position:relative;text-align:center;padding:48px 0 24px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-120px;width:min(900px,160vw);height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(143,107,255,.28),rgba(255,122,89,.14) 55%,transparent);pointer-events:none}
+.hero .wrap{position:relative}
+h1{font-size:clamp(36px,9.5vw,68px);line-height:1.02;letter-spacing:-.025em;max-width:15ch;margin:0 auto}
+.sub{color:var(--mu);max-width:46ch;margin:18px auto 0;font-size:17px}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.rw{perspective:1100px;height:310px;margin-top:30px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+.ring{position:relative;width:188px;height:262px;margin:24px auto 0;transform-style:preserve-3d}
+.rc{position:absolute;inset:0;border:0;padding:0;border-radius:var(--r);overflow:hidden;background:var(--s);backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer;color:var(--tx);text-align:left}
+.rc span{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(transparent,rgba(9,9,13,.88));font:700 15px/1.2 'Bricolage Grotesque',sans-serif}
+.hint{color:var(--mu);font-size:13px;margin-top:10px}
+.po,.ph img,.rc img,.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.po svg{position:absolute;inset:0;width:100%;height:100%;fill:rgba(255,255,255,.2)}.bw{filter:grayscale(.85) brightness(.75)}
+.ph{position:relative;display:block;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--s);border:1px solid var(--ln)}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 8px;margin-inline:-16px;scrollbar-width:none}
+.c{flex:0 0 154px;background:none;border:0;padding:0;text-align:left;cursor:pointer;scroll-snap-align:start;color:var(--tx)}
+.c b{display:block;margin-top:10px;font-weight:600;font-size:15px;line-height:1.25}.c small{color:var(--mu);font-size:13px}
+.bd{position:absolute;left:10px;top:10px;z-index:1;padding:3px 10px;border-radius:999px;background:var(--tx);color:var(--bg);font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px}
+@media(min-width:768px){.grid{grid-template-columns:repeat(4,1fr);gap:24px 18px}.row .c{flex-basis:200px}}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:20px;scrollbar-width:none}
+.chip{flex:none;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:var(--s);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.steps,.two{display:grid;gap:14px}@media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}}
+.st{background:var(--s);border:1px solid var(--ln);border-radius:var(--r);padding:24px}
+.st i{display:block;font:800 42px/1 'Bricolage Grotesque',sans-serif;background:linear-gradient(135deg,#ff7a59,#8f6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st h3{font-size:21px;margin-top:10px}
+.bx{background:var(--s);border:1px solid var(--ln);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.bx h3{font-size:24px}
+#quiz{width:100%;display:flex;flex-direction:column;gap:14px;align-items:flex-start}#quiz h4{font-size:20px}
+.opts{display:grid;gap:10px;width:100%}
+.opt{text-align:left;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--ln);background:rgba(255,255,255,.03);cursor:pointer}.opt:hover{border-color:rgba(255,255,255,.35)}
+.stp{color:var(--mu);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+#quiz .c{flex:none;width:160px}
+details{border-bottom:1px solid var(--ln)}
+summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px;min-height:52px;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--mu);font-size:24px;line-height:1}details[open] summary::after{content:"\2013"}
+details p{color:var(--mu);padding:0 0 18px;max-width:60ch}
+.drop{text-align:center}.drop h2{margin-bottom:22px}
+footer{border-top:1px solid var(--ln);padding:32px 0;color:var(--mu);font-size:14px;margin-top:24px}
+.fb{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+@media(min-width:768px){.fb{flex-direction:row;justify-content:space-between;align-items:center}}
+.fb .lg{cursor:default;color:var(--tx)}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}.ov[hidden]{display:none}
+.sh{position:relative;width:100%;max-height:94dvh;overflow:auto;background:var(--s);border:1px solid var(--ln);border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
+.sh h3{font-size:24px;line-height:1.15;letter-spacing:-.01em;padding-right:44px}
+.sh p{color:var(--mu);font-size:14px}
+@media(min-width:768px){.ov{align-items:center}.sh{width:min(480px,92vw);border-radius:var(--r);padding-bottom:22px}}
+@media(prefers-reduced-motion:no-preference){.sh{animation:up .25s ease}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);cursor:pointer;display:grid;place-items:center}
+.cmp{position:relative;aspect-ratio:4/5;max-height:56dvh;width:100%;border-radius:14px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;background:var(--bg)}
+.aft{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}
+.lb{position:absolute;top:10px;z-index:2;padding:4px 10px;border-radius:999px;background:rgba(9,9,13,.78);font-size:12px;font-weight:600;pointer-events:none}.lb.l{left:10px}.lb.r{right:10px}
+.hd{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--tx);z-index:3}
+.hd i{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;box-shadow:0 2px 14px rgba(0,0,0,.4)}
+.hd:focus-visible{outline:0}.hd:focus-visible i{outline:2px solid #fff;outline-offset:3px}
+.code{background:#08080c;border:1px solid var(--ln);border-radius:14px;padding:14px;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d9d5e6}
+.ln{display:flex;gap:12px}.ln b{color:#5d5a70;font-weight:400;width:12px;text-align:right;flex:none}.fk{align-items:center;height:22px}
+.fk i{display:block;height:9px;border-radius:5px;background:var(--mu);opacity:.55;filter:blur(3.5px)}
+.adb{border:1px dashed rgba(255,255,255,.25);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}.adb[hidden]{display:none}.adl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}.ads{width:100%;min-height:150px;display:grid;place-items:center;background:#0d0d14;border-radius:10px;color:var(--mu);font-size:13px;overflow:hidden}
+.am{position:fixed;inset:0;z-index:55;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}.ai{max-width:760px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:14px}.ah{display:flex;gap:10px;align-items:center;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:1}.ah h3{margin-right:auto}.ah .btn{min-height:42px;padding:0 16px}.ai h4{font-size:19px;margin-top:10px}#ci,.ai input,.ai textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:12px;color:var(--tx);padding:12px;font:inherit}.ai textarea{min-height:130px}.ai label{display:flex;flex-direction:column;gap:6px;color:var(--mu);font-size:13px}.ai .ck{flex-direction:row;align-items:center;gap:8px;color:var(--tx)}.ai .ck input{width:auto}.ar{display:flex;gap:8px;align-items:center;background:var(--s);border:1px solid var(--ln);border-radius:12px;padding:10px;flex-wrap:wrap}.ar b{flex:1;min-width:120px}.ar input{flex:1;min-width:120px}.ar .btn{min-height:38px;padding:0 14px;font-size:13px}.aw,#ce{color:#ffb4a0;font-size:14px}.ai img{width:64px;height:80px;object-fit:cover;border-radius:8px}.btn[disabled]{opacity:.4;cursor:not-allowed}
+.po::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 20% 0%,rgba(255,255,255,.3),transparent 55%),radial-gradient(100% 60% at 50% 115%,rgba(0,0,0,.55),transparent 60%)}
+.po::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.po svg{fill:rgba(255,255,255,.26);filter:drop-shadow(0 8px 20px rgba(0,0,0,.28))}
+.ph{transition:border-color .25s}.c:hover .ph{border-color:rgba(255,255,255,.3)}
+@media(prefers-reduced-motion:no-preference){.ph{transition:transform .25s ease,border-color .25s}.c:hover .ph{transform:translateY(-4px)}}
+.c small{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:600}
+.rc{box-shadow:0 22px 40px -14px rgba(0,0,0,.65)}
+h2::after{content:"";display:block;width:40px;height:3px;margin-top:12px;border-radius:3px;background:linear-gradient(90deg,#ff7a59,#8f6bff)}.drop h2::after{margin-inline:auto}
+.st{position:relative;overflow:hidden}.st::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#ff7a59,#8f6bff)}
+.row{padding-top:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)}
+.hero{padding:64px 0 28px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#8f6bff"/></linearGradient></defs><path d="M16 2c5.5 7.5 9.5 12 9.5 17.5a9.5 9.5 0 0 1-19 0C6.5 14 10.5 9.5 16 2z" fill="url(#g)"/></symbol></svg>
+<header><div class="wrap hb">
+<button class="lg" id="logo" aria-label="LookDrop"><svg class="mk" aria-hidden="true"><use href="#mk"/></svg><span class="wm">LookDrop</span></button>
+<nav><a href="#trending" data-n="0"></a><a href="#all" data-n="1"></a><a href="#how" data-n="2"></a><a href="#faq" data-n="3"></a></nav>
+<select id="lang"><option value="en">English</option><option value="hn">Hinglish</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p>
+<div class="acts"><a class="btn pri" href="#trending" data-t="c1"></a><a class="btn sec" href="#how" data-t="c2"></a></div>
+<div class="rw" id="rw"><div class="ring" id="ring"></div></div><p class="hint" data-t="hint"></p></div></section>
+<section id="trending"><div class="wrap"><h2 data-t="tr"></h2><div class="row" id="rt"></div></div></section>
+<section id="loved"><div class="wrap"><h2 data-t="lo"></h2><div class="row" id="rl"></div></div></section>
+<section id="all"><div class="wrap"><h2 data-t="al"></h2><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div></section>
+<section id="fest"><div class="wrap"><h2 data-t="fe"></h2><div class="row" id="rf"></div></div></section>
+<section id="how"><div class="wrap"><h2 data-t="hw"></h2><div class="steps">
+<div class="st"><i>01</i><h3 data-s="0"></h3></div><div class="st"><i>02</i><h3 data-s="1"></h3></div><div class="st"><i>03</i><h3 data-s="2"></h3></div></div></div></section>
+<section><div class="wrap"><h2 data-t="ns"></h2><div class="two">
+<div class="bx"><h3 data-t="sm"></h3><button class="btn pri" id="rnd" data-t="rb"></button></div>
+<div class="bx"><h3 data-t="fy"></h3><div id="quiz"></div></div></div></div></section>
+<section id="faq"><div class="wrap nar"><h2 data-t="fq"></h2><div id="faqs"></div></div></section>
+<section id="drop" class="drop" hidden><div class="wrap"><h2 data-t="dr"></h2><div class="acts" id="soc"></div></div></section>
+</main>
+<footer><div class="wrap fb"><div class="lg"><svg class="mk" aria-hidden="true"><use href="#mk"/></svg><span class="wm">LookDrop</span></div><p id="cp"></p><p data-t="gen"></p></div></footer>
+<div class="ov" id="dlg" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="dt">
+<button class="x" id="cls" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+<h3 id="dt"></h3><div id="cw"></div><div class="code" id="cd"></div><div class="adb" id="adb" hidden><span class="adl"></span><div class="ads" id="ads"></div><p id="adt" role="status"></p></div><p id="nt" data-t="note"></p>
+<button class="btn pri" id="get" style="width:100%" data-t="btn"></button></div></div>
+<div class="ov" id="cb" hidden><div class="sh" role="dialog" aria-modal="true" aria-label="Admin"><h3>Admin</h3><input id="ci" type="password" inputmode="numeric" autocomplete="off" aria-label="Code"><p id="ce"></p><button class="btn pri" id="cg">Open</button></div></div>
+<div class="am" id="adm" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== DATA (Phase 1: one simple data file) ===== */
+const ago=h=>new Date(Date.now()-h*36e5).toISOString();
+const LOOKS=[
+{id:1,title:"Red Saree, Haveli",category:"Saree",created_at:ago(70),is_trending:true,is_most_loved:true,is_hidden:false,full_pack_link:"",prompt_preview:["Portrait of a woman in a deep red silk saree,","standing in an old haveli courtyard at golden hour,","warm film grain, soft window light, 85mm lens"],before_image_url:"",after_image_url:""},
+{id:2,title:"90s Bollywood Poster",category:"Retro",created_at:ago(120),is_trending:true,is_most_loved:false,is_hidden:false,full_pack_link:"",prompt_preview:["1990s Bollywood movie poster, hero in a bold jacket,","hand-painted look, faded paper texture,","bold serif title, saturated yellow and orange"],before_image_url:"",after_image_url:""},
+{id:3,title:"Rainy Street Couple",category:"Couple",created_at:ago(160),is_trending:false,is_most_loved:true,is_hidden:false,full_pack_link:"",prompt_preview:["Couple sharing one umbrella on a rainy street,","blue-hour evening, wet reflections, cinematic,","shallow depth of field, soft violet tones"],before_image_url:"",after_image_url:""},
+{id:4,title:"Diwali Diya Glow",category:"Festival",created_at:ago(3),is_trending:false,is_most_loved:true,is_hidden:false,full_pack_link:"",prompt_preview:["Woman holding a glowing diya in a courtyard,","Diwali night, string lights, teal and gold tones,","soft bokeh, festive silk outfit, warm skin tones"],before_image_url:"",after_image_url:""},
+{id:5,title:"Holi Colour Burst",category:"Festival",created_at:ago(200),is_trending:false,is_most_loved:false,is_hidden:false,full_pack_link:"",prompt_preview:["Holi festival portrait, laughing, clouds of colour,","bright pink, yellow and teal powder in the air,","sunlit, sharp eyes, candid street photo feel"],before_image_url:"",after_image_url:""},
+{id:6,title:"Pastel Garden Saree",category:"Saree",created_at:ago(240),is_trending:false,is_most_loved:false,is_hidden:false,full_pack_link:"",prompt_preview:["Woman in a pastel pink saree in a blooming garden,","morning light, soft haze, flower petals,","airy editorial look, creamy background blur"],before_image_url:"",after_image_url:""}];
+const SOCIAL={telegram:"",whatsapp:"",instagram:""};
+/* Ad shown before a prompt unlocks: paste your ad network's embed HTML in AD.html when you deploy */
+const AD={html:"",seconds:5};
+/* Full prompts (first 3 lines = public preview). Phase 2 moves these to the server. */
+const FULL={
+1:[...LOOKS[0].prompt_preview,"wearing gold jhumka earrings, subtle kajal,","shot on Portra 400, natural skin texture,","aspect ratio 3:4, keep face identical to reference"],
+2:[...LOOKS[1].prompt_preview,"film grain, slight print misregistration,","title text: your name, tagline in small caps,","aspect ratio 3:4, keep face identical to reference"],
+3:[...LOOKS[2].prompt_preview,"warm streetlight bokeh, gentle rain streaks,","both faces clear and natural, no extra people,","aspect ratio 3:4, keep faces identical to reference"],
+4:[...LOOKS[3].prompt_preview,"marigold garland in the background, tiny sparks,","gentle smile, eyes toward the diya, clean hands,","aspect ratio 3:4, keep face identical to reference"],
+5:[...LOOKS[4].prompt_preview,"motion in the powder, vivid but natural skin,","white kurta, squinting from sunlight,","aspect ratio 3:4, keep face identical to reference"],
+6:[...LOOKS[5].prompt_preview,"pearl jewellery, bangles, light dupatta,","fresh dew on leaves, high-key exposure,","aspect ratio 3:4, keep face identical to reference"]};
+const SET=[];
+/*DATA*/let SAVED=null;/*END*/
+if(SAVED){LOOKS.splice(0,LOOKS.length,...SAVED.looks);Object.assign(AD,SAVED.ad);Object.assign(SOCIAL,SAVED.social);SET.push(...(SAVED.set||[]))}
+/* ===== TRANSLATIONS ===== */
+const T={
+en:{lg:"Language",nav:["Trending","All looks","How it works","FAQ"],h1:"New AI photo looks, every single day.",sub:"Slide to compare before and after, then get the complete prompt for the look you love.",c1:"Explore today’s looks",c2:"How it works",hint:"Drag to rotate",tr:"Trending today",lo:"Most loved",al:"All looks",fe:"Festival specials",hw:"How it works",ns:"Not sure what to create?",fq:"FAQ",dr:"Never miss a drop",all:"All",nw:"New",s:["Pick a look","Get the full prompt","Create with your photo"],sm:"Surprise me",rb:"Show a random look",fy:"Find your look",qa:"Take the quiz again",best:"Your best match",og:"Original",ai:"AI look",cmp:"Before and after slider",note:"Watch a short ad to unlock the complete prompt.",ad:"Advertisement",wt:"Your prompt unlocks in {n}s",cp:"Copy prompt",cpd:"Prompt copied.",btn:"Get the full prompt",soon:"This link is coming soon.",rt:"© {y} LookDrop. All rights reserved.",gen:"All images are AI-generated.",
+cat:{},faq:[["What’s in the full pack?","The complete prompt and the settings used to create the look."],["Do I need my own photo?","Yes. Add your own photo in your AI image tool; results vary by tool."],["How often are new looks added?","Regularly. Come back often for new drops."]],
+qz:[["What’s your mood?",["Elegant","Nostalgic","Romantic","Joyful"]],["Where would you be?",["A palace","An old film studio","A rainy street","A festive courtyard"]],["Pick a colour mood",["Warm reds","Golden yellow","Violet and blue","Bright teal"]]]},
+hn:{lg:"Bhasha",nav:["Trending","Saare looks","Kaise kaam karta hai","FAQ"],h1:"Roz naye AI photo looks.",sub:"Before aur after compare karne ke liye slide karein, phir pasandida look ka poora prompt paayein.",c1:"Aaj ke looks dekhein",c2:"Kaise kaam karta hai",hint:"Ghumane ke liye drag karein",tr:"Aaj ke trending",lo:"Sabse pasandida",al:"Saare looks",fe:"Festival specials",hw:"Kaise kaam karta hai",ns:"Kya banayein, samajh nahi aa raha?",fq:"FAQ",dr:"Koi drop miss na karein",all:"Sab",nw:"Naya",s:["Look chunein","Poora prompt paayein","Apni photo se banayein"],sm:"Surprise me",rb:"Koi random look dikhayein",fy:"Apna look dhundhein",qa:"Quiz dobara dein",best:"Aapka best match",og:"Original",ai:"AI look",cmp:"Before aur after slider",note:"Poora prompt unlock karne ke liye ek chhota ad dekhein.",ad:"Vigyapan",wt:"Aapka prompt {n}s mein unlock hoga",cp:"Prompt copy karein",cpd:"Prompt copy ho gaya.",btn:"Poora prompt paayein",soon:"Yeh link jaldi aa raha hai.",rt:"© {y} LookDrop. All rights reserved.",gen:"Saari images AI-generated hain.",
+cat:{},faq:[["Full pack mein kya hai?","Look ka poora prompt aur use banane ki settings."],["Kya mujhe apni photo chahiye?","Haan. Apne AI image tool mein apni photo add karein; results tool ke hisaab se alag ho sakte hain."],["Naye looks kitni baar aate hain?","Regularly. Naye drops ke liye wapas aate rahein."]],
+qz:[["Aapka mood kaisa hai?",["Elegant","Nostalgic","Romantic","Khushnuma"]],["Aap kahaan honge?",["Mahal","Purana film studio","Barish wali sadak","Festival wala aangan"]],["Kaunsa colour mood?",["Garam laal","Sunehra peela","Violet aur blue","Bright teal"]]]},
+hi:{lg:"भाषा",nav:["ट्रेंडिंग","सभी लुक","कैसे काम करता है","FAQ"],h1:"हर दिन नए AI फ़ोटो लुक।",sub:"पहले और बाद की तुलना के लिए स्लाइड करें, फिर पसंदीदा लुक का पूरा प्रॉम्प्ट पाएँ।",c1:"आज के लुक देखें",c2:"कैसे काम करता है",hint:"घुमाने के लिए खींचें",tr:"आज के ट्रेंडिंग",lo:"सबसे पसंदीदा",al:"सभी लुक",fe:"त्योहार स्पेशल",hw:"कैसे काम करता है",ns:"क्या बनाएँ, समझ नहीं आ रहा?",fq:"अक्सर पूछे जाने वाले सवाल",dr:"कोई ड्रॉप न छूटे",all:"सभी",nw:"नया",s:["लुक चुनें","पूरा प्रॉम्प्ट पाएँ","अपनी फ़ोटो से बनाएँ"],sm:"सरप्राइज़ मी",rb:"कोई रैंडम लुक दिखाएँ",fy:"अपना लुक खोजें",qa:"क्विज़ दोबारा लें",best:"आपका सबसे अच्छा मैच",og:"ओरिजिनल",ai:"AI लुक",cmp:"पहले और बाद का स्लाइडर",note:"पूरा प्रॉम्प्ट अनलॉक करने के लिए एक छोटा विज्ञापन देखें।",ad:"विज्ञापन",wt:"आपका प्रॉम्प्ट {n}s में अनलॉक होगा",cp:"प्रॉम्प्ट कॉपी करें",cpd:"प्रॉम्प्ट कॉपी हो गया।",btn:"पूरा प्रॉम्प्ट पाएँ",soon:"यह लिंक जल्द आ रहा है।",rt:"© {y} LookDrop. सर्वाधिकार सुरक्षित।",gen:"सभी इमेज AI से बनी हैं।",
+cat:{Saree:"साड़ी",Retro:"रेट्रो",Couple:"कपल",Festival:"त्योहार",Portrait:"पोर्ट्रेट",Selfie:"सेल्फ़ी"},faq:[["फ़ुल पैक में क्या है?","लुक का पूरा प्रॉम्प्ट और उसे बनाने की सेटिंग्स।"],["क्या मुझे अपनी फ़ोटो चाहिए?","हाँ। अपने AI इमेज टूल में अपनी फ़ोटो जोड़ें; नतीजे टूल के अनुसार अलग हो सकते हैं।"],["नए लुक कितनी बार जुड़ते हैं?","नियमित रूप से। नए ड्रॉप के लिए आते रहें।"]],
+qz:[["आपका मूड कैसा है?",["शालीन","पुरानी यादें","रोमांटिक","खुशनुमा"]],["आप कहाँ होंगे?",["महल","पुराना फ़िल्म स्टूडियो","बारिश वाली सड़क","त्योहार वाला आँगन"]],["कौन-सा रंग पसंद है?",["गर्म लाल","सुनहरा पीला","बैंगनी और नीला","चमकीला हरा-नीला"]]]},
+gu:{lg:"ભાષા",nav:["ટ્રેન્ડિંગ","બધા લુક","કેવી રીતે કામ કરે છે","FAQ"],h1:"દરરોજ નવા AI ફોટો લુક.",sub:"પહેલા અને પછીની સરખામણી માટે સ્લાઇડ કરો, પછી ગમતા લુકનો પૂરો પ્રોમ્પ્ટ મેળવો.",c1:"આજના લુક જુઓ",c2:"કેવી રીતે કામ કરે છે",hint:"ફેરવવા માટે ખેંચો",tr:"આજના ટ્રેન્ડિંગ",lo:"સૌથી વધુ પસંદ",al:"બધા લુક",fe:"તહેવાર સ્પેશિયલ",hw:"કેવી રીતે કામ કરે છે",ns:"શું બનાવવું તે નક્કી નથી?",fq:"વારંવાર પૂછાતા પ્રશ્નો",dr:"કોઈ ડ્રોપ ચૂકશો નહીં",all:"બધા",nw:"નવું",s:["લુક પસંદ કરો","પૂરો પ્રોમ્પ્ટ મેળવો","તમારા ફોટાથી બનાવો"],sm:"સરપ્રાઇઝ મી",rb:"કોઈ રેન્ડમ લુક બતાવો",fy:"તમારો લુક શોધો",qa:"ક્વિઝ ફરીથી આપો",best:"તમારો શ્રેષ્ઠ મેચ",og:"ઓરિજિનલ",ai:"AI લુક",cmp:"પહેલા અને પછીનું સ્લાઇડર",note:"પૂરો પ્રોમ્પ્ટ અનલૉક કરવા માટે એક નાની જાહેરાત જુઓ.",ad:"જાહેરાત",wt:"તમારો પ્રોમ્પ્ટ {n}s માં અનલૉક થશે",cp:"પ્રોમ્પ્ટ કૉપી કરો",cpd:"પ્રોમ્પ્ટ કૉપી થયો.",btn:"પૂરો પ્રોમ્પ્ટ મેળવો",soon:"આ લિંક ટૂંક સમયમાં આવશે.",rt:"© {y} LookDrop. બધા અધિકારો સુરક્ષિત.",gen:"બધી ઇમેજ AI દ્વારા બનાવેલી છે.",
+cat:{Saree:"સાડી",Retro:"રેટ્રો",Couple:"કપલ",Festival:"તહેવાર",Portrait:"પોર્ટ્રેટ",Selfie:"સેલ્ફી"},faq:[["ફુલ પેકમાં શું છે?","લુકનો પૂરો પ્રોમ્પ્ટ અને તેને બનાવવાની સેટિંગ્સ."],["શું મારે મારો ફોટો જોઈએ?","હા. તમારા AI ઇમેજ ટૂલમાં તમારો ફોટો ઉમેરો; પરિણામો ટૂલ પ્રમાણે અલગ હોઈ શકે છે."],["નવા લુક કેટલી વાર ઉમેરાય છે?","નિયમિત રીતે. નવા ડ્રોપ માટે આવતા રહો."]],
+qz:[["તમારો મૂડ કેવો છે?",["શાલીન","જૂની યાદો","રોમેન્ટિક","આનંદી"]],["તમે ક્યાં હશો?",["મહેલ","જૂનો ફિલ્મ સ્ટુડિયો","વરસાદી શેરી","તહેવારનું આંગણું"]],["કયો રંગ ગમે છે?",["ગરમ લાલ","સોનેરી પીળો","જાંબલી અને વાદળી","ચમકતો લીલો-વાદળી"]]]}};
+/* ===== HELPERS ===== */
+const $=s=>document.querySelector(s),RM=matchMedia("(prefers-reduced-motion: reduce)");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lang="en";try{lang=localStorage.getItem("ld_lang")||"en"}catch(e){}
+if(!T[lang])lang="en";let t=T[lang];
+const cat=c=>t.cat[c]||c,vis=()=>LOOKS.filter(l=>!l.is_hidden),age=l=>Date.now()-new Date(l.created_at),isNew=l=>age(l)<864e5;
+const G={Saree:["#ff7a59","#c81e4a"],Retro:["#f6c744","#d9590b"],Couple:["#8f6bff","#2f2a9e"],Festival:["#1fd1a5","#0b6f86"]};
+function grad(c){if(G[c])return G[c];let h=0;for(const ch of c)h=(h*31+ch.charCodeAt(0))%360;return[`hsl(${h} 80% 62%)`,`hsl(${(h+50)%360} 70% 32%)`]}
+const SIL='<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="50" cy="46" r="17"/><path d="M12 130c2-30 16-48 38-48s36 18 38 48z"/></svg>';
+function media(l,k){const b=k==="before",u=b?l.before_image_url:l.after_image_url,a=(b?"Original photo: ":"AI look: ")+l.title;
+if(u)return`<img src="${esc(u)}" alt="${esc(a)}" loading="lazy" decoding="async" draggable="false">`;
+const[x,y]=grad(l.category);return`<div class="po${b?" bw":""}" style="background:linear-gradient(160deg,${x},${y})" role="img" aria-label="${esc(a)}">${SIL}</div>`}
+function trending(){const v=vis(),by=(a,b)=>new Date(b.created_at)-new Date(a.created_at);const r=v.filter(l=>l.is_trending||isNew(l)).sort(by);return r.length?r:[...v].sort(by).slice(0,5)}
+const card=(l,b)=>`<button class="c" data-id="${l.id}"><span class="ph">${media(l,"after")}${b?`<span class="bd">${esc(b)}</span>`:""}</span><b>${esc(l.title)}</b><small>${esc(cat(l.category))}</small></button>`;
+/* ===== RENDER ===== */
+let fc="all";
+function grid(){const v=vis(),cs=[...new Set(v.map(l=>l.category))];
+$("#chips").innerHTML=[["all",t.all],...cs.map(c=>[c,cat(c)])].map(([k,n])=>`<button class="chip" data-c="${esc(k)}" aria-pressed="${fc===k}">${esc(n)}</button>`).join("");
+$("#grid").innerHTML=v.filter(l=>fc==="all"||l.category===fc).map(l=>card(l)).join("")}
+function render(){const v=vis(),lv=v.filter(l=>l.is_most_loved),f=v.filter(l=>l.category==="Festival");
+$("#rt").innerHTML=trending().map(l=>card(l,isNew(l)&&t.nw)).join("");
+$("#rl").innerHTML=(lv.length?lv:v.slice(0,5)).map((l,i)=>card(l,"#"+(i+1))).join("");
+$("#rf").innerHTML=f.map(l=>card(l)).join("");$("#fest").hidden=!f.length;grid()}
+let qs=0,tl=[0,0,0,0];const QC=["Saree","Retro","Couple","Festival"];
+function quiz(){const b=$("#quiz");if(qs<3){const q=t.qz[qs];b.innerHTML=`<p class="stp">${qs+1}/3</p><h4>${esc(q[0])}</h4><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>`}
+else{let m=0;tl.forEach((n,i)=>{if(n>tl[m])m=i});const v=vis(),l=v.find(x=>x.category===QC[m])||v[0];b.innerHTML=`<p class="stp">${esc(t.best)}</p>${card(l)}<button class="btn sec" id="qa">${esc(t.qa)}</button>`}}
+function apply(){const d=document.documentElement;d.lang={en:"en",hn:"hi-Latn",hi:"hi",gu:"gu"}[lang];
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+document.querySelectorAll("[data-n]").forEach(e=>e.textContent=t.nav[e.dataset.n]);
+document.querySelectorAll("[data-s]").forEach(e=>e.textContent=t.s[e.dataset.s]);
+$("#lang").value=lang;$("#lang").setAttribute("aria-label",t.lg);$("#cls").setAttribute("aria-label",{en:"Close",hn:"Band karein",hi:"बंद करें",gu:"બંધ કરો"}[lang]);
+$("#cp").textContent=t.rt.replace("{y}",new Date().getFullYear());
+$("#faqs").innerHTML=t.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+render();quiz()}
+/* socials: section stays hidden until a link is set */
+{const n={telegram:"Telegram",whatsapp:"WhatsApp",instagram:"Instagram"},e=Object.entries(SOCIAL).filter(([,u])=>u);
+if(e.length){$("#soc").innerHTML=e.map(([k,u])=>`<a class="btn sec" href="${esc(u)}" target="_blank" rel="noopener">${n[k]}</a>`).join("");}$("#drop").hidden=!e.length}
+/* ===== DETAIL DIALOG ===== */
+let cur,last;const dlg=$("#dlg");
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.i);toast.i=setTimeout(()=>e.classList.remove("on"),2600)}
+const U=new Set();let tm;
+const row=(s,i)=>`<div class="ln"><b>${i+1}</b><span>${esc(s)}</span></div>`;
+function lock(l){clearInterval(tm);const u=U.has(l.id);
+$("#cd").innerHTML=u?(l.full_prompt||FULL[l.id]||l.prompt_preview).map(row).join(""):l.prompt_preview.slice(0,3).map(row).join("")+[78,62,70].map((w,i)=>`<div class="ln fk" aria-hidden="true"><b>${i+4}</b><i style="width:${w}%"></i></div>`).join("");
+$("#adb").hidden=true;$("#nt").hidden=u;$("#get").hidden=false;$("#get").textContent=u?t.cp:t.btn}
+function openLook(id){const l=LOOKS.find(x=>x.id===id);if(!l)return;cur=l;last=document.activeElement;
+$("#dt").textContent=l.title;
+$("#cw").innerHTML=`<div class="cmp" id="cmp" style="--p:50%">${media(l,"before")}<div class="aft">${media(l,"after")}</div><span class="lb l">${esc(t.og)}</span><span class="lb r">${esc(t.ai)}</span><div class="hd" id="hd" role="slider" tabindex="0" aria-label="${esc(t.cmp)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-5 5 5 5M15 6l5 5-5 5M2 11h18"/></svg></i></div></div>`;
+lock(l);
+const c=$("#cmp"),h=$("#hd"),set=v=>{v=Math.max(0,Math.min(100,v));c.style.setProperty("--p",v+"%");h.setAttribute("aria-valuenow",Math.round(v))},mv=e=>{const r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);mv(e);c.onpointermove=mv};c.onpointerup=c.onpointercancel=()=>{c.onpointermove=null};
+h.onkeydown=e=>{const v=+h.getAttribute("aria-valuenow");if(e.key==="ArrowLeft"){set(v-5);e.preventDefault()}if(e.key==="ArrowRight"){set(v+5);e.preventDefault()}};
+dlg.hidden=false;document.body.style.overflow="hidden";$("#cls").focus()}
+function closeLook(){if(dlg.hidden)return;clearInterval(tm);dlg.hidden=true;document.body.style.overflow="";if(last&&last.focus)last.focus()}
+$("#cls").onclick=closeLook;dlg.addEventListener("click",e=>{if(e.target===dlg)closeLook()});
+document.addEventListener("keydown",e=>{if(dlg.hidden)return;if(e.key==="Escape")closeLook();if(e.key==="Tab"){const f=[...dlg.querySelectorAll("button,[tabindex='0']")],a=f[0],z=f[f.length-1];
+if(e.shiftKey&&document.activeElement===a){z.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===z){a.focus();e.preventDefault()}}});
+$("#get").onclick=()=>{const l=cur;
+if(U.has(l.id)){const s=(l.full_prompt||FULL[l.id]||l.prompt_preview).join("\n");if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>toast(t.cpd)).catch(()=>{});return}
+$("#get").hidden=true;$("#nt").hidden=true;const b=$("#adb");b.hidden=false;b.querySelector(".adl").textContent=t.ad;{const s=$("#ads");s.textContent="";if(AD.html)s.append(document.createRange().createContextualFragment(AD.html));else s.textContent="Ad space"}let n=AD.seconds;
+const tick=()=>{if(n>0){$("#adt").textContent=t.wt.replace("{n}",n--)}else{U.add(l.id);lock(l)}};tick();tm=setInterval(tick,1000)};
+/* ===== GLOBAL CLICKS ===== */
+document.addEventListener("click",e=>{const c=e.target.closest(".c");if(c)return openLook(+c.dataset.id);
+const ch=e.target.closest(".chip");if(ch){fc=ch.dataset.c;return grid()}
+const o=e.target.closest(".opt");if(o){tl[+o.dataset.i]++;qs++;return quiz()}
+if(e.target.closest("#qa")){qs=0;tl=[0,0,0,0];quiz()}});
+$("#rnd").onclick=()=>{const v=vis();openLook(v[Math.random()*v.length|0].id)};
+{const lg=$("#logo");let to,fired=false;
+lg.addEventListener("contextmenu",e=>e.preventDefault());
+lg.addEventListener("pointerdown",()=>{fired=false;clearTimeout(to);to=setTimeout(()=>{fired=true;gate()},1e4)});
+["pointerup","pointerleave","pointercancel"].forEach(n=>lg.addEventListener(n,()=>clearTimeout(to)));
+lg.onclick=()=>{if(fired){fired=false;return}scrollTo({top:0,behavior:RM.matches?"auto":"smooth"})}}
+$("#lang").onchange=e=>{lang=e.target.value;t=T[lang];try{localStorage.setItem("ld_lang",lang)}catch(x){}apply()};
+/* ===== 3D RING ===== */
+(function(){const tr=trending(),base=[...tr,...vis().filter(l=>!tr.includes(l))],n=Math.max(6,Math.min(8,base.length)),items=Array.from({length:n},(_,i)=>base[i%base.length]);
+const step=360/n,R=Math.round(94/Math.tan(Math.PI/n))+16,ring=$("#ring"),w=$("#rw");
+ring.innerHTML=items.map((l,i)=>`<button class="rc" data-id="${l.id}" style="transform:rotateY(${i*step}deg) translateZ(${R}px)" aria-label="${esc(l.title)}">${media(l,"after")}<span>${esc(l.title)}</span></button>`).join("");
+let a=0,idx=0,drag=false,moved=false,hover=false,sx=0,base0=0;
+const set=(v,an)=>{ring.style.transition=an&&!RM.matches?"transform 1s cubic-bezier(.65,0,.35,1)":"none";ring.style.transform=`translateZ(${-R}px) rotateY(${v}deg)`};
+set(0);
+setInterval(()=>{if(!hover&&!drag&&!RM.matches){idx++;a=-idx*step;set(a,true)}},3600);
+w.addEventListener("mouseenter",()=>hover=true);w.addEventListener("mouseleave",()=>hover=false);
+w.addEventListener("pointerdown",e=>{drag=true;moved=false;sx=e.clientX;base0=a});
+w.addEventListener("pointermove",e=>{if(!drag)return;const d=e.clientX-sx;if(!moved&&Math.abs(d)>6){moved=true;w.setPointerCapture(e.pointerId);w.style.cursor="grabbing"}if(moved){a=base0+d*.3;set(a,false)}});
+const up=()=>{if(!drag)return;drag=false;w.style.cursor="";if(moved){idx=Math.round(-a/step);a=-idx*step;set(a,true)}};
+w.addEventListener("pointerup",up);w.addEventListener("pointercancel",up);
+ring.addEventListener("click",e=>{if(moved)return;const b=e.target.closest(".rc");if(b)openLook(+b.dataset.id)})})();
+/* ===== ADMIN (hidden: hold the logo 10 s) ===== */
+const HASH=1090216345,fh=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const LS=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}},SS=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch(e){}};
+const blank=()=>({id:0,title:"",category:"",full:"",before:"",after:"",tr:false,lv:false,hd:false});
+let adm={d:blank(),dirty:0,own:false,del:0};const A=$("#adm"),cb=$("#cb");
+function gate(){if((+SS("ld_a")||0)>Date.now())return openAdmin();$("#ce").textContent=(+LS("ld_u")||0)>Date.now()?"Locked. Try again later.":"";$("#ci").value="";cb.hidden=false;$("#ci").focus()}
+cb.addEventListener("click",e=>{if(e.target===cb)cb.hidden=true});
+$("#cg").onclick=()=>{if((+LS("ld_u")||0)>Date.now())return;if(fh($("#ci").value.trim())===HASH){LS("ld_f","0");SS("ld_a",Date.now()+72e5);cb.hidden=true;openAdmin()}else{const n=(+LS("ld_f")||0)+1;LS("ld_f",n);if(n>=5){LS("ld_u",Date.now()+36e5);LS("ld_f","0")}$("#ce").textContent=n>=5?"Locked for 1 hour.":"Wrong code."}};
+async function openAdmin(){const C=window.claude&&claude.use?claude:null;let o=false;try{const u=C&&await C.use("user");o=u?await u.isOwner():false;adm.art=o?await C.use("artifact"):null;adm.asset=o?await C.use("assets"):null}catch(e){}adm.own=!!adm.art;A.hidden=false;document.body.style.overflow="hidden";aRender()}
+function mark(){adm.dirty=1;render();aRender()}
+function aRender(){const d=adm.d,cs=[...new Set(LOOKS.map(l=>l.category))],ip=(k,l,x="")=>`<label>${l}<input data-k="${k}" value="${esc(d[k])}" ${x}></label>`,ph=(k,l)=>`<label>${l}<input type="file" accept="image/*" data-f="${k}">${d[k]?`<img src="${esc(d[k])}" alt="">`:""}</label>`,ck=(k,l)=>`<label class="ck"><input type="checkbox" data-k="${k}"${d[k]?" checked":""}>${l}</label>`;
+A.innerHTML=`<div class="ai"><div class="ah"><h3>Admin</h3><button class="btn sec" data-a="close">Close</button><button class="btn pri" id="a-s" data-a="pub"${adm.own&&adm.dirty?"":" disabled"}>Save &amp; publish</button></div>${adm.own?"":'<p class="aw">Saving and photo upload work only when you are signed in as the site owner. You can still edit to preview.</p>'}
+<h4>${d.id?"Edit look":"Add a look"}</h4>${ip("title","Title")}${ip("category","Category (pick or type a new one)",'list="a-cl"')}<datalist id="a-cl">${cs.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>${ph("before","Before photo")}${ph("after","AI result photo")}<label>Full prompt (one line per line; the first 3 lines are the public preview)<textarea data-k="full">${esc(d.full)}</textarea></label>${ck("tr","Trending")}${ck("lv","Most loved")}${ck("hd","Hidden")}<div class="ar"><button class="btn pri" data-a="save">${d.id?"Update look":"Add look"}</button>${d.id?'<button class="btn sec" data-a="cancel">Cancel</button>':""}</div>
+<h4>Looks (${LOOKS.length})</h4>${LOOKS.map(l=>`<div class="ar"><b>${esc(l.title)}<br><small>${esc(l.category)}${l.is_hidden?" · hidden":""}</small></b><button class="btn sec" data-a="edit" data-id="${l.id}">Edit</button><button class="btn sec" data-a="hide" data-id="${l.id}">${l.is_hidden?"Show":"Hide"}</button><button class="btn sec" data-a="del" data-id="${l.id}">${adm.del===l.id?"Confirm delete":"Delete"}</button></div>`).join("")}
+<h4>Categories</h4>${cs.map((c,i)=>`<div class="ar"><input id="rc${i}" value="${esc(c)}"><button class="btn sec" data-a="ren" data-i="${i}">Rename</button></div>`).join("")}
+<h4>Ad and links</h4><label>Ad code (HTML)<textarea data-p="ad.html">${esc(AD.html)}</textarea></label><label>Ad seconds<input type="number" min="1" data-p="ad.seconds" value="${AD.seconds}"></label>${["telegram","whatsapp","instagram"].map(k=>`<label>${k}<input data-p="so.${k}" value="${esc(SOCIAL[k]||"")}"></label>`).join("")}
+<h4>More settings</h4>${SET.map((r,i)=>`<div class="ar"><input data-p="kv.${i}.0" value="${esc(r[0])}" placeholder="key"><input data-p="kv.${i}.1" value="${esc(r[1])}" placeholder="value"><button class="btn sec" data-a="kvdel" data-i="${i}">Remove</button></div>`).join("")}<div class="ar"><button class="btn sec" data-a="kvadd">Add setting</button></div></div>`}
+function saveLook(){const d=adm.d,ln=d.full.split("\n").map(s=>s.trim()).filter(Boolean);if(!d.title.trim()||!d.category.trim()||!ln.length)return toast("Title, category and prompt are required.");
+const o={id:d.id||Math.max(0,...LOOKS.map(l=>l.id))+1,title:d.title.trim(),category:d.category.trim(),created_at:d.created||new Date().toISOString(),is_trending:d.tr,is_most_loved:d.lv,is_hidden:d.hd,full_pack_link:"",prompt_preview:ln.slice(0,3),full_prompt:ln,before_image_url:d.before,after_image_url:d.after},i=LOOKS.findIndex(l=>l.id===o.id);
+if(i<0)LOOKS.unshift(o);else LOOKS[i]=o;adm.d=blank();mark()}
+async function shrink(f){const b=await createImageBitmap(f),s=Math.min(1,900/b.width),c=document.createElement("canvas");c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.82))}
+async function pub(){const b=$("#a-s");b.disabled=true;LOOKS.forEach(l=>{l.full_prompt=l.full_prompt||FULL[l.id]||l.prompt_preview});
+const c=document.documentElement.cloneNode(true);["rt","rl","grid","rf","chips","ring","quiz","faqs","soc","cw","cd","adm"].forEach(i=>{const e=c.querySelector("#"+i);if(e)e.innerHTML=""});
+["cb","adm","dlg"].forEach(i=>c.querySelector("#"+i).setAttribute("hidden",""));c.querySelector("body").removeAttribute("style");c.setAttribute("lang","en");
+const j=JSON.stringify({looks:LOOKS,ad:AD,social:SOCIAL,set:SET}).replace(/</g,"\\u003c");
+const h=("<!doctype html>\n"+c.outerHTML).replace(/\/\*DATA\*\/[\s\S]*?\/\*END\*\//,()=>"/*DATA*/let SAVED="+j+";/*END*/");
+try{await adm.art.publish(h)}catch(e){toast("Could not publish: "+(e.code||e.message));b.disabled=false}}
+A.addEventListener("input",e=>{const t=e.target,k=t.dataset.k,p=t.dataset.p;if(k)adm.d[k]=t.type==="checkbox"?t.checked:t.value;else if(p){const[a,b,c]=p.split(".");if(a==="ad")AD[b]=b==="seconds"?Math.max(1,+t.value||5):t.value;else if(a==="so")SOCIAL[b]=t.value.trim();else SET[+b][+c]=t.value}else return;adm.dirty=1;$("#a-s").disabled=!adm.own});
+A.addEventListener("change",async e=>{const t=e.target;if(t.type!=="file"||!t.files[0])return;if(!adm.asset)return toast("Photo upload works only for the site owner.");toast("Uploading...");try{const r=await adm.asset.upload(await shrink(t.files[0]));adm.d[t.dataset.f]=r.url;aRender()}catch(x){toast("Upload failed.")}});
+A.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=+b.dataset.id,l=LOOKS.find(x=>x.id===id),i=+b.dataset.i;
+if(a==="close"){A.hidden=true;document.body.style.overflow=""}
+else if(a==="pub")pub();else if(a==="save")saveLook();else if(a==="cancel"){adm.d=blank();aRender()}
+else if(a==="edit"){adm.d={id:l.id,created:l.created_at,title:l.title,category:l.category,full:(l.full_prompt||FULL[l.id]||l.prompt_preview).join("\n"),before:l.before_image_url,after:l.after_image_url,tr:l.is_trending,lv:l.is_most_loved,hd:l.is_hidden};aRender();A.scrollTop=0}
+else if(a==="hide"){l.is_hidden=!l.is_hidden;mark()}
+else if(a==="del"){if(adm.del===id){LOOKS.splice(LOOKS.indexOf(l),1);adm.del=0;mark()}else{adm.del=id;aRender()}}
+else if(a==="ren"){const cs=[...new Set(LOOKS.map(x=>x.category))],n=$("#rc"+i).value.trim();if(n){LOOKS.forEach(x=>{if(x.category===cs[i])x.category=n});mark()}}
+else if(a==="kvadd"){SET.push(["",""]);aRender()}else if(a==="kvdel"){SET.splice(i,1);mark()}});
+apply();
+</script></body></html>
